@@ -1,0 +1,2 @@
+C:\msys64\mingw64\bin\ar.exe qc libbigint.a CMakeFiles/bigint.dir/source/bigint.cpp.obj
+C:\msys64\mingw64\bin\ranlib.exe libbigint.a

@@ -1,0 +1,14 @@
+[
+{
+  "directory": "D:/dev/projects/bigintNoOverHead/build",
+  "command": "C:\\msys64\\mingw64\\bin\\g++.exe  @CMakeFiles/bigint.dir/includes_CXX.rsp  -Wall -Wextra -pedantic -g -std=c++17 -o CMakeFiles\\bigint.dir\\source\\bigint.cpp.obj -c D:\\dev\\projects\\bigintNoOverHead\\source\\bigint.cpp",
+  "file": "D:/dev/projects/bigintNoOverHead/source/bigint.cpp",
+  "output": "CMakeFiles/bigint.dir/source/bigint.cpp.obj"
+},
+{
+  "directory": "D:/dev/projects/bigintNoOverHead/build",
+  "command": "C:\\msys64\\mingw64\\bin\\g++.exe  @CMakeFiles/bigint_demo.dir/includes_CXX.rsp  -Wall -Wextra -pedantic -g -std=c++17 -o CMakeFiles\\bigint_demo.dir\\main\\main.cpp.obj -c D:\\dev\\projects\\bigintNoOverHead\\main\\main.cpp",
+  "file": "D:/dev/projects/bigintNoOverHead/main/main.cpp",
+  "output": "CMakeFiles/bigint_demo.dir/main/main.cpp.obj"
+}
+]

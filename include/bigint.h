@@ -3,58 +3,64 @@
 #include <iostream>
 #include <algorithm>
 #include <stdexcept>
+#include <iomanip>
 
 #define BITS (sizeof(unsigned int) * 8)
 
 class BigInteger {
 private:
-    std::vector<unsigned int> _digits;
-    bool _sign;
+    std::vector<unsigned int> digits;
+    bool isNegative;
 
     // Вспомогательные методы
     void removeLeadingZeros();
-    void normalize();
-    int compareMagnitude(const BigInteger& other) const;
-    BigInteger multiplyByDigit(unsigned int digit) const;
-    std::pair<BigInteger, BigInteger> divide(const BigInteger& divisor) const;
+    // void normalize();
+    // int compareMagnitude(const BigInteger& other) const;
+    // BigInteger multiplyByDigit(unsigned int digit) const;
+    // std::pair<BigInteger, BigInteger> divide(const BigInteger& divisor) const;
 
 public:
     // Конструкторы
     BigInteger();
     BigInteger(long long number);
-    BigInteger(const std::string& numberStr);
-    BigInteger(const std::vector<unsigned int>& digits, bool negative = false);
+    // BigInteger(const std::string& numberStr);
+    // BigInteger(const std::vector<unsigned int>& digits, bool negative = false);
 
-    // Операции присваивания
-    BigInteger& operator=(long long number);
-    BigInteger& operator=(const std::string& numberStr);
+    // // Операции присваивания
+    // BigInteger& operator=(long long number);
+    // BigInteger& operator=(const std::string& numberStr);
 
     // Арифметические операции
-    BigInteger& plus_assign(const BigInteger& other, int shift);
-    BigInteger operator+(const BigInteger& other) const;
-    BigInteger operator-(const BigInteger& other) const;
-    BigInteger operator*(const BigInteger& other) const;
-    BigInteger operator/(const BigInteger& other) const;
-    BigInteger operator%(const BigInteger& other) const;
-    BigInteger operator^(const BigInteger& exponent) const; // Возведение в степень
+    BigInteger& plus_assign(const BigInteger& other);
+    // BigInteger& minus_assign(const BigInteger& other); // todo
+    // BigInteger& mul_by_digit(const BigInteger& other); // todo
+    // BigInteger& div_by_digit(const BigInteger& other); // todo
 
-    // Операции сравнения
-    bool operator==(const BigInteger& other) const;
-    bool operator!=(const BigInteger& other) const;
-    bool operator<(const BigInteger& other) const;
-    bool operator<=(const BigInteger& other) const;
-    bool operator>(const BigInteger& other) const;
-    bool operator>=(const BigInteger& other) const;
+    // // Перегрузки операторов
+    // BigInteger operator+(const BigInteger& other) const;
+    // BigInteger operator-(const BigInteger& other) const;
+    // BigInteger operator*(const BigInteger& other) const;
+    // BigInteger operator/(const BigInteger& other) const;
+    // BigInteger operator%(const BigInteger& other) const;
+    // BigInteger operator^(const BigInteger& exponent) const; // Возведение в степень
+
+    // // Операции сравнения
+    // bool operator==(const BigInteger& other) const;
+    // bool operator!=(const BigInteger& other) const;
+    // bool operator<(const BigInteger& other) const;
+    // bool operator<=(const BigInteger& other) const;
+    // bool operator>(const BigInteger& other) const;
+    // bool operator>=(const BigInteger& other) const;
 
     // Ввод/вывод
     friend std::ostream& operator<<(std::ostream& os, const BigInteger& num);
-    friend std::istream& operator>>(std::istream& is, BigInteger& num);
+    // friend std::istream& operator>>(std::istream& is, BigInteger& num);
 
     // Вспомогательные методы
     bool isZero() const;
-    size_t digitCount() const;
+    //size_t digitCount() const;
 };
 
-// Вспомогательные функции
-BigInteger pow(const BigInteger& base, const BigInteger& exponent);
-BigInteger abs(const BigInteger& num);
+// // Вспомогательные функции
+// BigInteger pow(const BigInteger& base, const BigInteger& exponent);
+// BigInteger abs(const BigInteger& num);
