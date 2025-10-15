@@ -9,22 +9,22 @@ BigInteger :: BigInteger(long long number){
     if (number < 0) { this->isNegative = true; number = -number; }
     else this->isNegative = false;
     do {
-            this->digits.push_back(number % BITS);
-            number /= BITS;
+            this->digits.push_back(number % BASE);
+            number /= BASE;
     } while (number != 0);
 }
 
 // Арифметические операции
 
 BigInteger& BigInteger::plus_assign(const BigInteger& other) {
-    // Обработка случаев с нулями
-    if (other.isZero()) {
-        return *this;
-    }
-    if (this->isZero()) {
-        *this = other;
-        return *this;
-    }
+    // // Обработка случаев с нулями
+    // if (other.isZero()) {
+    //     return *this;
+    // }
+    // if (this->isZero()) {
+    //     *this = other;
+    //     return *this;
+    // }
     
     // Обработка разных знаков
     if (isNegative != other.isNegative) {
@@ -47,7 +47,6 @@ BigInteger& BigInteger::plus_assign(const BigInteger& other) {
     digits.resize(maxSize + 1, 0); // +1 для возможного переноса
     
     unsigned long long carry = 0; // Используем 64-битное для обработки переполнения
-    const unsigned long long BASE = 1ULL << 32; // 2^32
     
     for (size_t i = 0; i < maxSize || carry; ++i) {
         unsigned long long sum = carry;
@@ -106,22 +105,23 @@ bool BigInteger::isZero() const {
 
 // Ввод/Вывод
 
-std::ostream& operator <<(std::ostream& os, const BigInteger& bi) {
-        if (bi.digits.empty()) os << 0;
-        else {
-                if (bi.isNegative) os << '-';
-                os << bi.digits.back();
-                // следующие числа нам нужно печатать группами по 9 цифр
-                // поэтому сохраним текущий символ-заполнитель, а потом восстановим его
-                char old_fill = os.fill('0');
-                for (long long i = static_cast<long long>(bi.digits.size()) - 2; i >= 0; --i) {
-                        os << std::setw(9) << bi.digits[i];
-                }
+std::ostream& operator <<(std::ostream& os, const BigInteger& num) {
+    if (num.digits.empty()) os << 0;
+    else {
+            if (num.isNegative) os << '-';
+            os << num.digits.back();
+            // следующие числа нам нужно печатать группами по 9 цифр
+            // поэтому сохраним текущий символ-заполнитель, а потом восстановим его
+            char old_fill = os.fill('0');
+            for (long long i = static_cast<long long>(num.digits.size()) - 2; i >= 0; --i) {
+                    os << std::setw(9) << num.digits[i];
+            }
 
-                os.fill(old_fill);
-        }
- 
-        return os;
+            os.fill(old_fill);
+    }
+
+    return os;
+    
 }
 
 // BigInteger::operator std::string() const {
@@ -129,3 +129,10 @@ std::ostream& operator <<(std::ostream& os, const BigInteger& bi) {
 //         ss << *this;
 //         return ss.str();
 // }
+
+// Преобразования
+BigInteger::operator std::string() const {
+        std::stringstream ss;
+        ss << *this;
+        return ss.str();
+}

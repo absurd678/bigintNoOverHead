@@ -11,6 +11,7 @@ class BigInteger {
 private:
     std::vector<unsigned int> digits;
     bool isNegative;
+    const unsigned long long BASE = 1ULL << BITS; // 2^32
 
     // Вспомогательные методы
     void removeLeadingZeros();
@@ -55,6 +56,9 @@ public:
     // Ввод/вывод
     friend std::ostream& operator<<(std::ostream& os, const BigInteger& num);
     // friend std::istream& operator>>(std::istream& is, BigInteger& num);
+
+    // Преобразования
+    operator std::string() const;
 
     // Вспомогательные методы
     bool isZero() const;
